@@ -1,13 +1,4 @@
-use std::{
-    env::args,
-    fs,
-    io::{BufRead, BufReader},
-    ops::Index,
-};
-
-use inkwell::context::Context;
-
-use crate::llvm::Codegen;
+use std::{env::args, fs};
 
 mod ast;
 mod functions;
@@ -29,7 +20,7 @@ fn main() -> Result<(), String> {
         }
     };
 
-    let mut lexi = lexi::Lexier::new(source_content);
+    let lexi = lexi::Lexier::new(source_content);
 
     let tokens = lexi.tokenize();
 
@@ -40,26 +31,6 @@ fn main() -> Result<(), String> {
     let parsed_ast = parser.parse(&ast)?;
 
     llvm::run_from_parsed_ast(parsed_ast, src).unwrap();
-
-    //
-    // let mut assembled_lines = Vec::<Assembled>::new();
-    //
-    // for (line_number, line) in source_content.lines().enumerate() {
-    //     let line = line.expect("was not able to read the line");
-    //     let trimmed_line = line.trim();
-    //
-    //     if trimmed_line.is_empty() {
-    //         continue;
-    //     }
-    //
-    //     let cs_line = parse::parse(&line, line_number + 1)?;
-    //
-    //     let assembly_part = convert::assembly(cs_line);
-    //
-    //     assembled_lines.push(assembly_part);
-    // }
-    //
-    // convert::collect_to_assembly_file(&assembled_lines);
 
     Ok(())
 }

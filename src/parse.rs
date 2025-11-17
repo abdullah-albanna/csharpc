@@ -78,7 +78,7 @@ impl Parser {
     fn analyze_print_vars(&mut self, msg: &Expr) -> Result<(), String> {
         match msg {
             Expr::String(_) | Expr::Number(_) => Ok(()),
-            Expr::Binary { left, op, right } => {
+            Expr::Binary { left, right, .. } => {
                 self.analyze_print_vars(left)?;
                 self.analyze_print_vars(right)?;
                 Ok(())
@@ -94,7 +94,7 @@ impl Parser {
     }
 
     fn analyze_print(&mut self, print_ast: &Item) -> Result<(), String> {
-        let Item::Print { newline, msg } = print_ast else {
+        let Item::Print { msg, .. } = print_ast else {
             panic!("this shouldn't happen");
         };
 

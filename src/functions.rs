@@ -6,6 +6,7 @@ pub enum ConsoleFunction {
 }
 
 impl ConsoleFunction {
+    #[allow(dead_code)]
     pub fn function_name(&self) -> String {
         self.to_string()
     }

@@ -1,15 +1,8 @@
+use std::collections::HashMap;
 use std::process::{Command, Stdio};
-use std::{collections::HashMap, io::Stdout};
 
-use inkwell::{
-    OptimizationLevel,
-    builder::Builder,
-    context::Context,
-    module::Module,
-    values::{IntValue, PointerValue},
-};
+use inkwell::{builder::Builder, context::Context, module::Module, values::PointerValue};
 
-use crate::ast::Ast;
 use crate::parse::LLVMAction;
 
 pub struct Codegen<'ctx> {
@@ -176,7 +169,10 @@ pub fn run_from_parsed_ast(parsed_asts: Vec<LLVMAction>, filename: String) -> Re
     codegen.emit_syscall_exit(0);
 
     // 5️⃣ Return 0
-    codegen.builder.build_return(Some(&i64_ty.const_zero()));
+    codegen
+        .builder
+        .build_return(Some(&i64_ty.const_zero()))
+        .unwrap();
 
     compile_asm_and_run(codegen, filename).unwrap();
 
